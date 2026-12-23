@@ -1,0 +1,6 @@
+{
+  "accessTeamDomain": "myteam.cloudflareaccess.com",
+  "accessAudience": "PASTE_THE_AUD_TAG_OF_YOUR_ACCESS_APPLICATION",
+  "allowedOrigins": ["https://console.example.com"],
+  "directory": "~"
+}

@@ -1,0 +1,13 @@
+# systemd user unit: ~/.config/systemd/user/cf-remote-terminal.service
+[Unit]
+Description=CF Remote Terminal backend
+
+[Service]
+ExecStart=%h/.local/bin/cf-remote-terminal serve
+Restart=on-failure
+RestartSec=5
+# The tmux server started by the backend must outlive it.
+KillMode=process
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="backend" content="__BACKEND__">
+  <title>CF Remote Terminal</title>
+  <link rel="icon" href="/icon.svg?v=__VERSION__">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css" integrity="sha384-8Xk9wy/gzEDUKrXtrmCFa2bBuK3BpjpDuL/p0SeKQX19Khl/M+lHOgD/CyYf7efP" crossorigin="anonymous">
+  <link rel="stylesheet" href="/style.css?v=__VERSION__">
+  <script defer src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js" integrity="sha384-M169f14mRZOXm3hD/v2Ti0ThIT/RnAQagXA9nlE15yHAtrW19gdePJh/HaTzUOe/" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js" integrity="sha384-iF+jqbuti4XlB64clWgFWYEscb+UnSRv3VgVikGYZu+otNFnSHr7y7NcKfBnGizn" crossorigin="anonymous"></script>
+  <script defer src="/app.js?v=__VERSION__"></script>
+</head>
+<body data-view="welcome">
+  <svg hidden>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h9"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></symbol>
+    <symbol id="i-split-right" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16"/></symbol>
+    <symbol id="i-split-down" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/></symbol>
+    <symbol id="i-close-pane" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m9.5 9.5 5 5M14.5 9.5l-5 5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 9 4.5-9 4.5-9-4.5zM3 13l9 4.5 9-4.5"/></symbol>
+    <symbol id="i-devices" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="10" rx="2"/><path d="M6 19h6"/><rect x="17" y="9" width="5" height="10" rx="1.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <button class="icon-button only-mobile" id="menu" type="button" aria-label="Sessions" aria-controls="sidebar" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    <button class="brand" id="home" type="button" aria-label="Overview"><img src="/icon.svg?v=__VERSION__" alt="" width="26" height="26"><span>Remote Terminal</span></button>
+    <label class="search"><svg><use href="#i-search"/></svg><input id="filter" type="search" placeholder="Find a session…" autocomplete="off" spellcheck="false" aria-label="Find a session"></label>
+    <div class="topbar-end">
+      <span class="pill" id="state" role="status" data-state="offline">Not connected</span>
+      <button class="icon-button" id="theme" type="button" aria-label="Switch between light and dark"><svg class="when-light"><use href="#i-moon"/></svg><svg class="when-dark"><use href="#i-sun"/></svg></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <button class="backdrop" id="backdrop" type="button" tabindex="-1" aria-label="Close the session list"></button>
+
+    <aside class="sidebar" id="sidebar" aria-label="Sessions">
+      <div class="group-title"><h2>Sessions</h2><button class="icon-button small" data-action="new" type="button" aria-label="New session" title="New session" disabled><svg><use href="#i-plus"/></svg></button></div>
+      <ul id="sessions" class="sessions"></ul>
+      <p class="hint" id="sessions-hint">Connect to see the tmux sessions on your computer.</p>
+      <div class="connection" id="connection" hidden>
+        <h2>Backend</h2>
+        <p id="host"></p>
+        <button class="button" id="disconnect" type="button">Disconnect</button>
+      </div>
+    </aside>
+
+    <main>
+      <section class="page welcome">
+        <p class="eyebrow">Get started</p>
+        <h1>Your terminal, anywhere</h1>
+        <p class="lead">Open the tmux sessions of your own computer in a browser, through Cloudflare's free plan. No open ports, no VPN client, no server to rent.</p>
+
+        <form class="connect" id="connect">
+          <label for="backend">Backend address</label>
+          <div class="connect-row">
+            <input id="backend" type="url" required placeholder="https://terminal-api.example.com" autocomplete="url" spellcheck="false">
+            <button class="button primary" type="submit">Connect</button>
+          </div>
+          <p>The hostname of your Cloudflare Tunnel. It is remembered in this browser only.</p>
+        </form>
+        <div class="callout" id="notice" role="alert" hidden></div>
+
+        <h2>What you can do</h2>
+        <div class="cards">
+          <article class="card"><svg><use href="#i-layers"/></svg><h3>Keep work running</h3><p>Sessions live in tmux. Close the tab, lose the network, come back later: everything is still there.</p></article>
+          <article class="card"><svg><use href="#i-devices"/></svg><h3>Switch devices</h3><p>Start at your desk with <code>tmux</code>, continue on a phone. The same session can be open in both.</p></article>
+          <article class="card"><svg><use href="#i-lock"/></svg><h3>Stay private</h3><p>Cloudflare Access signs you in, and the backend checks that signature again on every request.</p></article>
+          <article class="card"><svg><use href="#i-cloud"/></svg><h3>Pay nothing</h3><p>A Worker, a Tunnel and Access fit in the free plan. You only need a domain on Cloudflare.</p></article>
+        </div>
+      </section>
+
+      <section class="page picker">
+        <p class="eyebrow">Connected</p>
+        <h1>Choose a session</h1>
+        <p class="lead">Pick up where you left off, or start something new.</p>
+        <div class="cards" id="session-cards"></div>
+      </section>
+
+      <section class="terminal-view" aria-label="Terminal">
+        <div class="terminal-head">
+          <div class="terminal-title"><strong id="title"></strong><span id="subtitle"></span></div>
+          <button class="icon-button" id="expand" type="button" aria-label="Full screen" title="Full screen"><svg><use href="#i-expand"/></svg></button>
+          <button class="button" id="detach" type="button" title="The session keeps running"><svg><use href="#i-exit"/></svg>Detach</button>
+        </div>
+        <div class="windows">
+          <div class="tabs" id="tabs" role="group" aria-label="Windows"></div>
+          <div class="tools" role="toolbar" aria-label="Panes">
+            <button class="icon-button small" type="button" data-tmux="split-right" aria-label="Split right" title="Split right"><svg><use href="#i-split-right"/></svg></button>
+            <button class="icon-button small" type="button" data-tmux="split-down" aria-label="Split down" title="Split down"><svg><use href="#i-split-down"/></svg></button>
+            <button class="icon-button small" type="button" data-tmux="next-pane" aria-label="Next pane" title="Next pane"><svg><use href="#i-next"/></svg></button>
+            <button class="icon-button small" type="button" data-tmux="zoom-pane" aria-label="Zoom pane" title="Zoom pane" aria-pressed="false"><svg><use href="#i-zoom"/></svg></button>
+            <button class="icon-button small" type="button" data-tmux="close-pane" aria-label="Close pane" title="Close pane"><svg><use href="#i-close-pane"/></svg></button>
+          </div>
+        </div>
+        <div class="terminal-frame"><div id="terminal"></div><button class="icon-button" id="shrink" type="button" aria-label="Leave full screen" title="Leave full screen"><svg><use href="#i-shrink"/></svg></button></div>
+        <div class="keys" id="keys" role="toolbar" aria-label="Extra keys">
+          <button type="button" data-key="esc">Esc</button>
+          <button type="button" data-key="tab">Tab</button>
+          <button type="button" data-key="ctrl" aria-pressed="false">Ctrl</button>
+          <button type="button" data-key="prefix" aria-label="Ctrl+B, the tmux prefix">^B</button>
+          <button type="button" data-key="left" aria-label="Left">←</button>
+          <button type="button" data-key="down" aria-label="Down">↓</button>
+          <button type="button" data-key="up" aria-label="Up">↑</button>
+          <button type="button" data-key="right" aria-label="Right">→</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dialog">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text"></p>
+      <input id="dialog-input" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="dialog-title">
+      <div class="dialog-actions">
+        <button class="button" value="cancel" type="button" id="dialog-cancel">Cancel</button>
+        <button class="button primary" value="ok" id="dialog-ok"></button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="alert" hidden></div>
+</body>
+</html>

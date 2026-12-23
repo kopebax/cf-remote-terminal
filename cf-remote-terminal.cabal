@@ -1,0 +1,89 @@
+cabal-version:      3.0
+name:               cf-remote-terminal
+version:            1.0.0
+synopsis:           Your tmux sessions in a browser, through Cloudflare's free plan
+description:
+  The local backend of CF Remote Terminal. It listens on the loopback interface
+  behind a Cloudflare Tunnel, verifies the Cloudflare Access token of every
+  request and connects browser tabs to tmux sessions over a WebSocket.
+category:           Network
+license:            MIT
+license-file:       LICENSE
+author:             kopebax
+build-type:         Simple
+tested-with:        GHC ==9.6.6
+extra-doc-files:    README.md
+
+common shared
+  default-language:   GHC2021
+  default-extensions: LambdaCase, OverloadedStrings
+  ghc-options:        -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates
+
+library
+  import:          shared
+  hs-source-dirs:  src
+  exposed-modules:
+    RemoteTerminal.Access
+    RemoteTerminal.Bundle
+    RemoteTerminal.Config
+    RemoteTerminal.Protocol
+    RemoteTerminal.Pty
+    RemoteTerminal.Server
+    RemoteTerminal.Tmux
+  build-depends:
+    , aeson              >=2.1 && <2.4
+    , base               >=4.18 && <5
+    , base64-bytestring  ^>=1.2
+    , bytestring         >=0.11 && <0.13
+    , crypton            >=2.3 && <2.4
+    , directory          ^>=1.3
+    , filepath           >=1.4 && <1.6
+    , http-client        ^>=0.7
+    , http-client-tls    >=0.3.6 && <0.5
+    , http-types         ^>=0.12
+    , network-uri        ^>=2.6
+    , process            ^>=1.6
+    , text               >=2.0 && <2.2
+    , time               >=1.12 && <1.15
+    , unix               ^>=2.8
+    , wai                ^>=3.2
+    , wai-websockets     ^>=3.0
+    , warp               >=3.3 && <3.5
+    , websockets         >=0.12.7 && <0.14
+
+executable cf-remote-terminal
+  import:         shared
+  hs-source-dirs: app
+  main-is:        Main.hs
+  other-modules:  Paths_cf_remote_terminal
+  autogen-modules: Paths_cf_remote_terminal
+  ghc-options:    -threaded -rtsopts=ignoreAll
+  build-depends:
+    , base
+    , cf-remote-terminal
+    , optparse-applicative  >=0.18 && <0.20
+    , text
+
+test-suite spec
+  import:         shared
+  type:           exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is:        Main.hs
+  ghc-options:    -threaded
+  build-depends:
+    , aeson
+    , base
+    , base64-bytestring
+    , bytestring
+    , cf-remote-terminal
+    , crypton
+    , directory
+    , http-types
+    , process
+    , tasty        >=1.4 && <1.6
+    , tasty-hunit  ^>=0.10
+    , text
+    , time
+    , wai
+    , warp
+    , websockets

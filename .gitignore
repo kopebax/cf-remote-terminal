@@ -1,0 +1,10 @@
+dist-newstyle/
+release/
+*.log
+.DS_Store
+# Private or left over from the Node.js version
+config.json
+node_modules/
+package-lock.json
+.dev.vars
+.wrangler/
